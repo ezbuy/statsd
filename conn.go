@@ -73,7 +73,7 @@ func (c *Client) addToBuffer(stat string, count int64) {
 	c.m.Lock()
 	for i := range c.buffer {
 		if c.buffer[i].name == stat {
-			c.buffer[i].count++
+			c.buffer[i].count += count
 			c.m.Unlock()
 			return
 		}
