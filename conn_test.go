@@ -2,6 +2,20 @@ package statsd
 
 import "testing"
 
+func TestIncrWithSamplingSumsBufferedCounts(t *testing.T) {
+	var c Client
+	for _, count := range []int64{10, 25, 1} {
+		if err := c.IncrWithSampling("rows", count, 1); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	want := countBuffer{name: "rows", count: 36}
+	if len(c.buffer) != 1 || c.buffer[0] != want {
+		t.Fatalf("got buffer %v, want [%v]", c.buffer, want)
+	}
+}
+
 func Test_shouldFire(t *testing.T) {
 	type args struct {
 		sampleRate float32
